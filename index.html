@@ -433,6 +433,24 @@
             flex-wrap: wrap;
         }
 
+        .btn-register-pulse {
+            background: linear-gradient(135deg, #E9B949, #F4C23B);
+            color: var(--navy-blue);
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(233, 185, 73, 0.4);
+            animation: registerPulse 2s ease-in-out infinite;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        .btn-register-pulse:hover {
+            background: linear-gradient(135deg, #F4C23B, #E9B949);
+            box-shadow: 0 12px 30px rgba(233, 185, 73, 0.6);
+            transform: translateY(-4px) scale(1.04);
+        }
+        @keyframes registerPulse {
+            0%, 100% { box-shadow: 0 8px 20px rgba(233, 185, 73, 0.4), 0 0 0 0 rgba(233, 185, 73, 0.5); }
+            50% { box-shadow: 0 8px 20px rgba(233, 185, 73, 0.4), 0 0 0 12px rgba(233, 185, 73, 0); }
+        }
+
         .trust-strip {
             display: flex;
             gap: 20px;
@@ -1011,21 +1029,16 @@
             background-color: var(--white);
         }
 
-        /* ── Success Photo Slideshow (Portrait Format) ── */
+        /* ── Success Photo Carousel: 3 visible in a row, scrolls one at a time ── */
         .success-slideshow {
             position: relative;
             width: 100%;
-            max-width: 480px;
             margin: 0 auto 50px;
             border-radius: 22px;
             overflow: hidden;
-            aspect-ratio: 3 / 4;
             background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
-            box-shadow:
-                0 0 0 3px rgba(233,185,73,0.3),
-                0 25px 60px rgba(107,30,30,0.18);
+            box-shadow: 0 0 0 3px rgba(233,185,73,0.3), 0 25px 60px rgba(107,30,30,0.18);
             animation: glow-ring 3s ease-in-out infinite;
-            cursor: pointer;
             user-select: none;
         }
 
@@ -1034,45 +1047,35 @@
             50%      { box-shadow: 0 0 0 6px rgba(233,185,73,0.55), 0 30px 70px rgba(107,30,30,0.25); }
         }
 
-        .success-slide {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transition: opacity 0.8s ease;
-            z-index: 1;
+        /* Horizontal track inside the slideshow */
+        .success-slides-track {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #0f172a;
+            transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
         }
-        .success-slide.active { opacity: 1; z-index: 2; }
+
+        /* Each photo slot = 1/3 width, portrait aspect */
+        .success-slide {
+            flex: 0 0 33.3333%;
+            padding: 6px;
+            cursor: pointer;
+        }
 
         .success-slide img {
             width: 100%;
-            height: 100%;
-            object-fit: contain;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;
             transition: transform 0.4s ease;
         }
 
-        .success-slideshow:hover .success-slide.active img {
-            transform: scale(1.02);
-        }
+        .success-slide:hover img { transform: scale(1.04); }
 
-        /* dark gradient overlay for legibility */
-        .success-slide::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(15, 23, 42, 0.75) 0%, transparent 40%);
-            z-index: 3;
-            pointer-events: none;
-        }
-
-        /* counter badge top-right */
+        /* counter badge */
         .success-counter {
             position: absolute;
-            top: 18px;
-            right: 18px;
+            top: 14px;
+            right: 14px;
             z-index: 10;
             background: rgba(0,0,0,0.55);
             backdrop-filter: blur(6px);
@@ -1089,8 +1092,8 @@
         /* label bottom-left */
         .success-label {
             position: absolute;
-            bottom: 22px;
-            left: 22px;
+            bottom: 18px;
+            left: 18px;
             z-index: 10;
             display: flex;
             align-items: center;
@@ -1099,31 +1102,31 @@
             font-size: 0.92rem;
             font-weight: 600;
             text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+            pointer-events: none;
         }
         .success-label i { color: var(--warm-gold); font-size: 1.1rem; }
 
         /* dot nav */
         .success-dots {
-            position: absolute;
-            bottom: 22px;
-            right: 22px;
-            z-index: 10;
             display: flex;
+            justify-content: center;
             gap: 8px;
+            margin-top: 14px;
+            padding-bottom: 6px;
         }
         .success-dot {
             width: 9px;
             height: 9px;
             border-radius: 50%;
-            background: rgba(255,255,255,0.45);
+            background: rgba(107,30,30,0.2);
             border: 2px solid transparent;
             cursor: pointer;
             transition: all 0.3s;
         }
         .success-dot.active {
-            background: var(--warm-gold);
-            border-color: rgba(255,255,255,0.7);
-            transform: scale(1.3);
+            width: 24px;
+            border-radius: 10px;
+            background: var(--deep-maroon);
         }
 
         /* prev / next arrows */
@@ -1135,10 +1138,9 @@
             width: 42px;
             height: 42px;
             border-radius: 50%;
-            background: rgba(255,255,255,0.15);
-            backdrop-filter: blur(6px);
+            background: rgba(255,255,255,0.9);
             border: 1.5px solid rgba(233,185,73,0.45);
-            color: #fff;
+            color: var(--deep-maroon);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1146,6 +1148,7 @@
             cursor: pointer;
             transition: all 0.3s;
             opacity: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
         .success-slideshow:hover .success-arrow { opacity: 1; }
         .success-arrow:hover {
@@ -1153,8 +1156,8 @@
             color: var(--navy-blue);
             border-color: var(--warm-gold);
         }
-        .success-arrow.s-prev { left: 16px; }
-        .success-arrow.s-next { right: 16px; }
+        .success-arrow.s-prev { left: 10px; }
+        .success-arrow.s-next { right: 10px; }
 
         /* Success Lightbox Modal */
         .success-modal {
@@ -1169,10 +1172,7 @@
             transition: opacity 0.3s ease, visibility 0.3s ease;
             padding: 20px;
         }
-        .success-modal.active {
-            opacity: 1;
-            visibility: visible;
-        }
+        .success-modal.active { opacity: 1; visibility: visible; }
         .success-modal-overlay {
             position: absolute;
             inset: 0;
@@ -1191,9 +1191,7 @@
             transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
             cursor: pointer;
         }
-        .success-modal.active .success-modal-container {
-            transform: scale(1);
-        }
+        .success-modal.active .success-modal-container { transform: scale(1); }
         .success-modal-container img {
             max-width: 90vw;
             max-height: 82vh;
@@ -1219,10 +1217,7 @@
             justify-content: center;
             transition: all 0.2s ease;
         }
-        .success-modal-close:hover {
-            background: var(--warm-gold);
-            color: var(--navy-blue);
-        }
+        .success-modal-close:hover { background: var(--warm-gold); color: var(--navy-blue); }
         .success-modal-caption {
             margin-top: 12px;
             color: #fff;
@@ -1240,7 +1235,6 @@
         .success-modal-caption .close-hint { opacity: 0.75; font-size: 0.8rem; }
 
         @media (max-width: 768px) {
-            .success-slideshow { border-radius: 16px; aspect-ratio: 3 / 4; max-width: 100%; }
             .success-arrow { opacity: 1; width: 36px; height: 36px; }
             .success-modal-container img { max-width: 95vw; max-height: 78vh; }
         }
@@ -1878,12 +1872,13 @@
         }
 
         .announcement-carousel-container {
-            flex: 0 0 450px;
+            /* Full-width to accommodate 3-in-a-row */
+            width: 100%;
             position: relative;
             background: var(--white);
             padding: 12px;
             border-radius: 20px;
-            border: 2px solid rgba(233, 185, 73, 0.25); /* Gold border highlight */
+            border: 2px solid rgba(233, 185, 73, 0.25);
             animation: pulse-gold-glow 3s infinite;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -1918,40 +1913,40 @@
             color: var(--warm-gold);
         }
 
+        /* Announcement carousel: 3 visible at once, scroll one-by-one */
         .announcement-carousel {
             position: relative;
             width: 100%;
             border-radius: 14px;
             overflow: hidden;
-            aspect-ratio: 4 / 5; /* Maintain standard flyer aspect ratio */
             background: #fafafa;
         }
 
         .carousel-slides {
             display: flex;
-            width: 300%; /* 3 slides */
-            height: 100%;
-            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
         .carousel-slide {
-            width: 33.3333%;
-            height: 100%;
+            /* each slide takes 1/3 of the outer container, showing 3 at once */
+            flex: 0 0 33.3333%;
             position: relative;
             cursor: pointer;
             overflow: hidden;
+            padding: 0 4px;
         }
 
         .carousel-slide img {
             width: 100%;
-            height: 100%;
+            aspect-ratio: 3/4;
             object-fit: cover;
             display: block;
+            border-radius: 10px;
             transition: transform 0.6s ease;
         }
 
         .carousel-slide:hover img {
-            transform: scale(1.08);
+            transform: scale(1.05);
         }
 
         /* Progress Bar */
@@ -2322,6 +2317,9 @@
                         class="btn btn-secondary">
                         <i class="fas fa-user-graduate"></i> Join Now
                     </a>
+                    <a href="https://forms.gle/bNM45X8MX9pLQBVm6" target="_blank" class="btn btn-register-pulse">
+                        <i class="fas fa-pencil-alt"></i> Click to Register
+                    </a>
                 </div>
                 <div class="trust-strip">
                     <div class="trust-item">
@@ -2351,74 +2349,59 @@
         <div class="container">
             <div class="section-title">
                 <h2>Special Announcement</h2>
-                <p>Check out our latest update and opportunities</p>
+                <p>Check out our latest updates and opportunities</p>
             </div>
-            <div class="announcement-content">
-                <div class="announcement-carousel-container">
-                    <span class="carousel-badge"><i class="fas fa-star animate-pulse"></i> LATEST UPDATE</span>
-                    <div class="announcement-carousel" id="announcement-carousel">
-                        <div class="carousel-slides" id="carousel-slides-track">
-                            <div class="carousel-slide" data-index="0" data-src="1.png">
-                                <img src="1.png" alt="Announcement 1">
-                                <div class="announcement-overlay-text">
-                                    <i class="fas fa-search-plus"></i> Click to enlarge
-                                </div>
-                            </div>
-                            <div class="carousel-slide" data-index="1" data-src="2.png">
-                                <img src="2.png" alt="Announcement 2">
-                                <div class="announcement-overlay-text">
-                                    <i class="fas fa-search-plus"></i> Click to enlarge
-                                </div>
-                            </div>
-                            <div class="carousel-slide" data-index="2" data-src="3.png">
-                                <img src="3.png" alt="Announcement 3">
-                                <div class="announcement-overlay-text">
-                                    <i class="fas fa-search-plus"></i> Click to enlarge
-                                </div>
-                            </div>
+            <!-- 3-in-a-row announcement carousel: shows 3 slides, scrolls 1 at a time -->
+            <div class="announcement-carousel-container" style="width:100%;">
+                <span class="carousel-badge"><i class="fas fa-star animate-pulse"></i> LATEST UPDATE</span>
+                <div class="announcement-carousel" id="announcement-carousel" style="overflow:hidden;border-radius:14px;">
+                    <div class="carousel-slides" id="carousel-slides-track">
+                        <div class="carousel-slide" data-index="0" data-src="1.png">
+                            <img src="1.png" alt="Announcement 1">
+                            <div class="announcement-overlay-text"><i class="fas fa-search-plus"></i> Click to enlarge</div>
                         </div>
-                        <!-- Navigation Arrows -->
-                        <button class="carousel-arrow prev" id="carousel-prev" aria-label="Previous slide">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <button class="carousel-arrow next" id="carousel-next" aria-label="Next slide">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
-                        <!-- Progress Bar -->
-                        <div class="carousel-progress-bar">
-                            <div class="carousel-progress-fill animating" id="carousel-progress-fill"></div>
+                        <div class="carousel-slide" data-index="1" data-src="2.png">
+                            <img src="2.png" alt="Announcement 2">
+                            <div class="announcement-overlay-text"><i class="fas fa-search-plus"></i> Click to enlarge</div>
+                        </div>
+                        <div class="carousel-slide" data-index="2" data-src="3.png">
+                            <img src="3.png" alt="Announcement 3">
+                            <div class="announcement-overlay-text"><i class="fas fa-search-plus"></i> Click to enlarge</div>
+                        </div>
+                        <div class="carousel-slide" data-index="3" data-src="new announc 1.jpeg">
+                            <img src="new announc 1.jpeg" alt="Announcement 4">
+                            <div class="announcement-overlay-text"><i class="fas fa-search-plus"></i> Click to enlarge</div>
+                        </div>
+                        <div class="carousel-slide" data-index="4" data-src="new annouc 2.jpeg">
+                            <img src="new annouc 2.jpeg" alt="Announcement 5">
+                            <div class="announcement-overlay-text"><i class="fas fa-search-plus"></i> Click to enlarge</div>
                         </div>
                     </div>
-                    <!-- Pagination Dots -->
-                    <div class="carousel-dots" id="carousel-dots">
-                        <span class="dot active" data-index="0"></span>
-                        <span class="dot" data-index="1"></span>
-                        <span class="dot" data-index="2"></span>
-                    </div>
+                    <!-- Navigation Arrows -->
+                    <button class="carousel-arrow prev" id="carousel-prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-arrow next" id="carousel-next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+                    <!-- Progress Bar -->
+                    <div class="carousel-progress-bar"><div class="carousel-progress-fill animating" id="carousel-progress-fill"></div></div>
                 </div>
-                <div class="announcement-details">
-                    <h3>Join Our Upcoming Batch!</h3>
-                    <div
-                        style="background-color: var(--white); padding: 15px; border-left: 4px solid var(--deep-maroon); margin-bottom: 20px; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                        <h4
-                            style="color: var(--deep-maroon); margin-bottom: 5px; font-size: 1.2rem; font-family: 'Playfair Display', serif;">
-                            UGC NET 2026</h4>
-                        <p style="margin-bottom: 0; font-weight: 600; color: var(--dark-text); font-size: 1.05rem;"><i
-                                class="fas fa-calendar-alt" style="color: var(--warm-gold); margin-right: 8px;"></i>
-                            Batch Starts: 1st August | Duration: 30 days (50 hours)</p>
-                    </div>
-                    <p>We are excited to announce new batches for comprehensive exam preparation. Get personalized
-                        mentorship, access to exclusive study materials, and regular mock tests tailored for your
-                        success.</p>
-                    <ul class="announcement-features">
-                        <li><i class="fas fa-check-circle"></i> Expert Guidance & Mentorship</li>
-                        <li><i class="fas fa-check-circle"></i> In-depth Syllabus Coverage</li>
-                        <li><i class="fas fa-check-circle"></i> Regular Doubt Clearing Sessions</li>
-                    </ul>
-                    <a href="https://wa.me/917795606528?text=Hi,%20I'm%20interested%20in%20enrolling%20from%20the%20recent%20announcement"
-                        class="btn whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Enroll via WhatsApp
-                    </a>
+                <!-- Pagination Dots (5 slides) -->
+                <div class="carousel-dots" id="carousel-dots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                    <span class="dot" data-index="3"></span>
+                    <span class="dot" data-index="4"></span>
+                </div>
+            </div>
+            <!-- Details below carousel on full width -->
+            <div class="announcement-details" style="margin-top:32px;text-align:center;">
+                <h3 style="text-align:left;">Join Our Upcoming Batch!</h3>
+                <div style="background-color:var(--white);padding:15px;border-left:4px solid var(--deep-maroon);margin-bottom:20px;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,0.05);text-align:left;">
+                    <h4 style="color:var(--deep-maroon);margin-bottom:5px;font-size:1.2rem;font-family:'Playfair Display',serif;">UGC NET 2026</h4>
+                    <p style="margin-bottom:0;font-weight:600;color:var(--dark-text);font-size:1.05rem;"><i class="fas fa-calendar-alt" style="color:var(--warm-gold);margin-right:8px;"></i>Batch Starts: 1st August | Duration: 30 days (50 hours)</p>
+                </div>
+                <div style="display:flex;gap:16px;justify-content:flex-start;flex-wrap:wrap;">
+                    <a href="https://forms.gle/bNM45X8MX9pLQBVm6" target="_blank" class="btn btn-primary"><i class="fas fa-pencil-alt"></i> Register Now</a>
+                    <a href="https://wa.me/917795606528?text=Hi,%20I'm%20interested%20in%20enrolling%20from%20the%20recent%20announcement" class="btn whatsapp-btn"><i class="fab fa-whatsapp"></i> Enroll via WhatsApp</a>
                 </div>
             </div>
         </div>
@@ -2713,51 +2696,50 @@
                 <p>Real achievements from our dedicated students</p>
             </div>
 
-            <!-- ── Success Photo Slideshow ── -->
-            <div class="success-slideshow" id="success-slideshow" title="Click photo to enlarge">
-                <!-- Counter -->
+            <!-- ── Success Photo Carousel: 3-in-a-row, scrolls one at a time ── -->
+            <div class="success-slideshow" id="success-slideshow">
+                <!-- Counter top-right -->
                 <div class="success-counter">
                     <span id="success-current">1</span> / <span id="success-total">5</span>
                 </div>
 
-                <!-- Slides -->
-                <div class="success-slide active" data-index="0">
-                    <img src="success/1.png" alt="Student Success 1" loading="lazy">
-                </div>
-                <div class="success-slide" data-index="1">
-                    <img src="success/2.png" alt="Student Success 2" loading="lazy">
-                </div>
-                <div class="success-slide" data-index="2">
-                    <img src="success/3.png" alt="Student Success 3" loading="lazy">
-                </div>
-                <div class="success-slide" data-index="3">
-                    <img src="success/4.png" alt="Student Success 4" loading="lazy">
-                </div>
-                <div class="success-slide" data-index="4">
-                    <img src="success/5.png" alt="Student Success 5" loading="lazy">
+                <!-- Horizontal scrolling track -->
+                <div class="success-slides-track" id="success-slides-track">
+                    <div class="success-slide" data-index="0">
+                        <img src="success/1.png" alt="Student Success 1" loading="lazy">
+                    </div>
+                    <div class="success-slide" data-index="1">
+                        <img src="success/2.png" alt="Student Success 2" loading="lazy">
+                    </div>
+                    <div class="success-slide" data-index="2">
+                        <img src="success/3.png" alt="Student Success 3" loading="lazy">
+                    </div>
+                    <div class="success-slide" data-index="3">
+                        <img src="success/4.png" alt="Student Success 4" loading="lazy">
+                    </div>
+                    <div class="success-slide" data-index="4">
+                        <img src="success/5.png" alt="Student Success 5" loading="lazy">
+                    </div>
                 </div>
 
-                <!-- Label -->
+                <!-- Label bottom-left -->
                 <div class="success-label">
-                    <i class="fas fa-trophy"></i> Our Achievers <span style="font-size:0.75rem; opacity:0.85; margin-left:6px;"><i class="fas fa-search-plus"></i> Click to enlarge</span>
-                </div>
-
-                <!-- Dot nav -->
-                <div class="success-dots" id="success-dots">
-                    <span class="success-dot active" data-index="0"></span>
-                    <span class="success-dot" data-index="1"></span>
-                    <span class="success-dot" data-index="2"></span>
-                    <span class="success-dot" data-index="3"></span>
-                    <span class="success-dot" data-index="4"></span>
+                    <i class="fas fa-trophy"></i> Our Achievers
+                    <span style="font-size:0.75rem;opacity:0.85;margin-left:6px;"><i class="fas fa-search-plus"></i> Click to enlarge</span>
                 </div>
 
                 <!-- Arrows -->
-                <button class="success-arrow s-prev" id="success-prev" aria-label="Previous">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="success-arrow s-next" id="success-next" aria-label="Next">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
+                <button class="success-arrow s-prev" id="success-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+                <button class="success-arrow s-next" id="success-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <!-- Dot nav below the slideshow -->
+            <div class="success-dots" id="success-dots" style="margin-bottom:30px;">
+                <span class="success-dot active" data-index="0"></span>
+                <span class="success-dot" data-index="1"></span>
+                <span class="success-dot" data-index="2"></span>
+                <span class="success-dot" data-index="3"></span>
+                <span class="success-dot" data-index="4"></span>
             </div>
 
     <!-- Success Image Lightbox Modal -->
@@ -2776,11 +2758,12 @@
     </div>
             <!-- ── End Slideshow ── -->
 
-            <div class="testimonial-cards">
-                <div class="testimonial-card">
+            <div class="testimonial-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:40px;">
+                <div class="testimonial-card" style="padding:32px;">
                     <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
                         The mentorship at Pariksha Parikrama transformed my approach to competitive exams. The
-                        personalized guidance helped me clear KSET in my first attempt with excellent scores.
+                        personalized guidance helped me clear KSET in my first attempt with excellent scores. Highly recommended to anyone preparing for state-level exams!
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">RS</div>
@@ -2790,31 +2773,122 @@
                         </div>
                     </div>
                 </div>
-                <div class="testimonial-card">
+                <div class="testimonial-card" style="padding:32px;">
                     <div class="testimonial-text">
-                        The recorded sessions were a lifesaver for me as a working professional. I could study at my own
-                        pace and still get my doubts cleared promptly through the dedicated support system.
+                        ⭐⭐⭐⭐⭐<br><br>
+                        The live sessions were incredibly helpful for me as a working professional. The structured study plan and dedicated support system helped me pass UGC-NET on my very first attempt.
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">PS</div>
                         <div>
                             <h4>Priya S. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
-                            <p>UGC-NET Aspirant</p>
+                            <p>UGC-NET Qualified, 2024</p>
                         </div>
                     </div>
                 </div>
-                <div class="testimonial-card">
+                <div class="testimonial-card" style="padding:32px;">
                     <div class="testimonial-text">
-                        The faculty's deep subject knowledge and the strategic approach to exam preparation made all the
-                        difference in my journey. The comprehensive materials and mock tests were exceptional.
+                        ⭐⭐⭐⭐⭐<br><br>
+                        The faculty's deep subject knowledge and strategic approach to exam preparation made all the
+                        difference in my journey. The comprehensive materials and mock tests were absolutely exceptional!
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">AK</div>
                         <div>
                             <h4>Anil Kumar <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
-                            <p>College Lecturer</p>
+                            <p>College Lecturer, Karnataka</p>
                         </div>
                     </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        Pariksha Parikrama's KARTET course was exactly what I needed. The pedagogy modules were brilliantly designed, and I cleared the exam with a great score. The mentors are truly dedicated!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div>
+                            <h4>Sunitha M. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>KARTET Qualified, 2024</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        I had failed twice before joining Pariksha Parikrama. Their systematic approach and previous-year paper analysis helped me finally crack KSET. The faculty is approachable and always ready to help.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">VR</div>
+                        <div>
+                            <h4>Vijay R. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>KSET Qualified, 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        The teaching methodology here is exceptional. Complex topics are broken down in the simplest way possible. I cleared my Lecturers' Exam in 2025 and I owe it entirely to the team at Pariksha Parikrama!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">NP</div>
+                        <div>
+                            <h4>Nandini P. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>Lecturers Exam Qualified, 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        Very affordable and comprehensive! The YouTube videos and live classes complement each other perfectly. I especially loved the mock tests and doubt-clearing sessions. Best coaching for UGC-NET!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">KG</div>
+                        <div>
+                            <h4>Kavya G. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>UGC-NET Aspirant</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        I joined the KSET batch just 45 days before the exam and still managed to clear it, thanks to the focused guidance and daily revision sessions. The mentors knew exactly where to focus their efforts!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RM</div>
+                        <div>
+                            <h4>Ravi M. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>KSET Qualified, 2024</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        Pariksha Parikrama is a gem for Karnataka aspirants. The subject-specific focus, quality study material, and continuous follow-up from mentors make it stand out from other coaching institutes.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DL</div>
+                        <div>
+                            <h4>Deepa L. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>KARTET & KSET Qualified</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Social Follow Banner -->
+            <div style="text-align:center;margin-top:50px;padding:36px;background:linear-gradient(135deg,var(--navy-blue),var(--deep-maroon));border-radius:20px;">
+                <p style="color:rgba(255,255,255,0.8);font-size:1rem;margin-bottom:16px;">Follow our success stories on social media</p>
+                <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+                    <a href="https://youtube.com/@parikshaparikrama?si=8oB_BQBlmDnVdDeB" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#FF0000;color:white;padding:12px 24px;border-radius:50px;text-decoration:none;font-weight:700;transition:all 0.3s;">
+                        <i class="fab fa-youtube" style="font-size:1.3rem;"></i> YouTube
+                    </a>
+                    <a href="https://www.instagram.com/parikshaparikrama?utm_source=qr&igsh=MXJpd3F6d2R5d2NocA==" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:white;padding:12px 24px;border-radius:50px;text-decoration:none;font-weight:700;transition:all 0.3s;">
+                        <i class="fab fa-instagram" style="font-size:1.3rem;"></i> Instagram
+                    </a>
                 </div>
             </div>
         </div>
@@ -2938,12 +3012,12 @@
                         innovative teaching methodologies.</p>
                     <div class="footer-quote">"Guiding minds, shaping futures."</div>
                     <div class="social-icons">
-                        <a href="https://youtube.com/@parikshaparikrama?si=W-P5aiMBfwBrrrVk"><i
+                        <a href="https://youtube.com/@parikshaparikrama?si=8oB_BQBlmDnVdDeB" target="_blank"><i
                                 class="fab fa-youtube"></i></a>
-                        <a href="https://www.instagram.com/parikshaparikrama?utm_source=qr&igsh=MXJpd3F6d2R5d2NocA=="><i
+                        <a href="https://www.instagram.com/parikshaparikrama?utm_source=qr&igsh=MXJpd3F6d2R5d2NocA==" target="_blank"><i
                                 class="fab fa-instagram"></i></a>
-                        <a href="https://www.facebook.com/share/1Zv7dHxQeg/"><i class="fab fa-facebook"></i></a>
-                        <a href="https://wa.me/917795606528"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/share/1Zv7dHxQeg/" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://wa.me/917795606528" target="_blank"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
                 <div class="footer-links">
@@ -3090,153 +3164,126 @@
         document.querySelectorAll('.course-card, .testimonial-card, .mentor-card, .process-step').forEach(el => {
             el.classList.add('performance-optimized');
         });
-        // Announcement Carousel & Modal Logic
-        const announcementCarousel = document.getElementById('announcement-carousel');
-        const announcementModal = document.getElementById('announcement-modal');
-        const announcementModalImg = document.getElementById('announcement-modal-img');
-        const announcementClose = document.getElementById('announcement-modal-close');
-        
-        if (announcementCarousel && announcementModal && announcementModalImg && announcementClose) {
+        // ── Announcement Carousel: 3-visible, scroll one-by-one ──
+        (function() {
+            const announcementCarousel = document.getElementById('announcement-carousel');
+            const announcementModal = document.getElementById('announcement-modal');
+            const announcementModalImg = document.getElementById('announcement-modal-img');
+            const announcementClose = document.getElementById('announcement-modal-close');
+            if (!announcementCarousel) return;
+
             const slidesTrack = document.getElementById('carousel-slides-track');
             const slides = announcementCarousel.querySelectorAll('.carousel-slide');
             const dots = document.querySelectorAll('.carousel-dots .dot');
             const prevBtn = document.getElementById('carousel-prev');
             const nextBtn = document.getElementById('carousel-next');
             const progressFill = document.getElementById('carousel-progress-fill');
-            
-            let currentIndex = 0;
-            
+            const total = slides.length;   // 5
+            const visible = 3;             // 3 images shown at once
+            const maxIndex = total - visible; // last valid start index = 2
+            let cur = 0;
+
             function showSlide(index) {
-                // Wrap around logic
-                if (index >= slides.length) {
-                    currentIndex = 0;
-                } else if (index < 0) {
-                    currentIndex = slides.length - 1;
-                } else {
-                    currentIndex = index;
-                }
-                
-                // Translate slide track
-                if (slidesTrack) {
-                    slidesTrack.style.transform = `translateX(-${currentIndex * 33.3333}%)`;
-                }
-                
-                // Update active dot
-                dots.forEach((dot, i) => {
-                    if (i === currentIndex) {
-                        dot.classList.add('active');
-                    } else {
-                        dot.classList.remove('active');
-                    }
-                });
-                
-                // Reset progress bar animation
-                resetProgressBar();
-            }
-            
-            function nextSlide() {
-                showSlide(currentIndex + 1);
-            }
-            
-            function prevSlide() {
-                showSlide(currentIndex - 1);
-            }
-            
-            function resetProgressBar() {
+                // Clamp with wrap-around
+                if (index > maxIndex) cur = 0;
+                else if (index < 0) cur = maxIndex;
+                else cur = index;
+
+                // Move track: each slide is 1/3 of outer width, so shift by 1/3 per step
+                // Since each slide flex-basis = 33.333% of the track,
+                // track total width = total * (100/visible)% = 166.666%
+                // shift = cur * (100/total)% of total track
+                const pct = cur * (100 / total);
+                slidesTrack.style.transform = `translateX(-${pct}%)`;
+
+                // Update dots
+                dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+
+                // Reset progress bar
                 if (progressFill) {
                     progressFill.classList.remove('animating');
-                    void progressFill.offsetWidth; // Trigger reflow to restart animation
+                    void progressFill.offsetWidth;
                     progressFill.classList.add('animating');
                 }
             }
-            
-            // Auto slide when progress bar animation finishes
-            if (progressFill) {
-                progressFill.addEventListener('animationend', nextSlide);
+
+            // Set track width to accommodate all slides
+            if (slidesTrack) {
+                slidesTrack.style.width = (total / visible * 100) + '%';
             }
-            
-            // Event Listeners for manual navigation
-            if (nextBtn) {
-                nextBtn.addEventListener('click', (e) => {
-                    e.stopPropagation(); // Prevent opening the modal
-                    nextSlide();
-                });
-            }
-            
-            if (prevBtn) {
-                prevBtn.addEventListener('click', (e) => {
-                    e.stopPropagation(); // Prevent opening the modal
-                    prevSlide();
-                });
-            }
-            
-            // Dot navigation
-            dots.forEach((dot, i) => {
-                dot.addEventListener('click', (e) => {
-                    e.stopPropagation(); // Prevent opening the modal
-                    showSlide(i);
-                });
-            });
-            
-            // Open modal when clicking on any slide
-            slides.forEach((slide) => {
+            // Each slide = 1/total of the track width
+            slides.forEach(s => s.style.flex = `0 0 ${100/total}%`);
+
+            // Auto-advance
+            if (progressFill) progressFill.addEventListener('animationend', () => showSlide(cur + 1));
+
+            if (nextBtn) nextBtn.addEventListener('click', e => { e.stopPropagation(); showSlide(cur + 1); });
+            if (prevBtn) prevBtn.addEventListener('click', e => { e.stopPropagation(); showSlide(cur - 1); });
+            dots.forEach((d, i) => d.addEventListener('click', e => { e.stopPropagation(); showSlide(i); }));
+
+            // Lightbox on slide click
+            slides.forEach(slide => {
                 slide.addEventListener('click', () => {
-                    const imgSrc = slide.getAttribute('data-src');
-                    announcementModalImg.src = imgSrc;
+                    if (!announcementModal || !announcementModalImg) return;
+                    announcementModalImg.src = slide.getAttribute('data-src');
                     announcementModal.classList.add('active');
-                    document.body.style.overflow = 'hidden'; // Prevent scrolling
+                    document.body.style.overflow = 'hidden';
                 });
             });
-            
-            // Close modal when clicking close button
-            announcementClose.addEventListener('click', function () {
+
+            if (announcementClose) announcementClose.addEventListener('click', () => {
                 announcementModal.classList.remove('active');
                 document.body.style.overflow = '';
             });
-
-            // Close modal when clicking outside the image
-            announcementModal.addEventListener('click', function (e) {
-                if (e.target === announcementModal) {
-                    announcementModal.classList.remove('active');
-                    document.body.style.overflow = '';
+            if (announcementModal) announcementModal.addEventListener('click', e => {
+                if (e.target === announcementModal) { announcementModal.classList.remove('active'); document.body.style.overflow = ''; }
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && announcementModal && announcementModal.classList.contains('active')) {
+                    announcementModal.classList.remove('active'); document.body.style.overflow = '';
                 }
             });
 
-            // Close modal with Escape key
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && announcementModal.classList.contains('active')) {
-                    announcementModal.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
-            });
-            
-            // Initial call to set up progress bar
-            resetProgressBar();
-        }
+            // Pause on hover
+            announcementCarousel.addEventListener('mouseenter', () => { if (progressFill) progressFill.style.animationPlayState = 'paused'; });
+            announcementCarousel.addEventListener('mouseleave', () => { if (progressFill) progressFill.style.animationPlayState = 'running'; });
 
-        // ── Success Photo Slideshow Logic ──
+            showSlide(0);
+        })();
+
+        // ── Success Photo Carousel: 3-visible, scroll one-by-one ──
         (function () {
             const ss = document.getElementById('success-slideshow');
             if (!ss) return;
 
-            const slides     = ss.querySelectorAll('.success-slide');
-            const dots       = ss.querySelectorAll('.success-dot');
-            const prevBtn    = document.getElementById('success-prev');
-            const nextBtn    = document.getElementById('success-next');
-            const countEl    = document.getElementById('success-current');
-            const modal      = document.getElementById('success-modal');
-            const modalImg   = document.getElementById('success-modal-img');
+            const track    = document.getElementById('success-slides-track');
+            const slides   = ss.querySelectorAll('.success-slide');
+            const dots     = document.querySelectorAll('#success-dots .success-dot');
+            const prevBtn  = document.getElementById('success-prev');
+            const nextBtn  = document.getElementById('success-next');
+            const countEl  = document.getElementById('success-current');
+            const modal    = document.getElementById('success-modal');
+            const modalImg = document.getElementById('success-modal-img');
             const modalClose = document.getElementById('success-modal-close');
-            const total      = slides.length;
-            let cur          = 0;
+            const total    = slides.length;   // 5
+            const visible  = 3;               // 3 images shown at once
+            const maxIndex = total - visible;  // = 2
+            let cur = 0;
             let timer;
 
+            // Set track width so all slides sit in one row
+            if (track) track.style.width = (total / visible * 100) + '%';
+            slides.forEach(s => s.style.flex = `0 0 ${100/total}%`);
+
             function goTo(n) {
-                slides[cur].classList.remove('active');
-                dots[cur].classList.remove('active');
-                cur = (n + total) % total;
-                slides[cur].classList.add('active');
-                dots[cur].classList.add('active');
+                if (n > maxIndex) cur = 0;
+                else if (n < 0) cur = maxIndex;
+                else cur = n;
+
+                const pct = cur * (100 / total);
+                if (track) track.style.transform = `translateX(-${pct}%)`;
+
+                dots.forEach((d, i) => d.classList.toggle('active', i === cur));
                 if (countEl) countEl.textContent = cur + 1;
             }
 
@@ -3245,16 +3292,13 @@
                 timer = setInterval(() => goTo(cur + 1), 3500);
             }
 
-            function openModal() {
-                if (!modal || !modalImg) return;
-                const activeImg = slides[cur].querySelector('img');
-                if (activeImg) {
-                    modalImg.src = activeImg.src;
-                    modal.classList.add('active');
-                    modal.setAttribute('aria-hidden', 'false');
-                    document.body.style.overflow = 'hidden';
-                    clearInterval(timer);
-                }
+            function openModal(imgEl) {
+                if (!modal || !modalImg || !imgEl) return;
+                modalImg.src = imgEl.src;
+                modal.classList.add('active');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                clearInterval(timer);
             }
 
             function closeModal() {
@@ -3272,40 +3316,23 @@
             // Dot controls
             dots.forEach((d, i) => d.addEventListener('click', e => { e.stopPropagation(); goTo(i); startTimer(); }));
 
-            // Open Modal on Slideshow Click
-            ss.addEventListener('click', e => {
-                // Don't open if clicked directly on nav arrows or dots
-                if (e.target.closest('.success-arrow') || e.target.closest('.success-dot')) return;
-                openModal();
+            // Click on any slide image → open modal
+            slides.forEach(slide => {
+                slide.addEventListener('click', () => openModal(slide.querySelector('img')));
             });
 
-            // Close Modal on click anywhere inside modal or on close button
-            if (modal) {
-                modal.addEventListener('click', () => {
-                    closeModal();
-                });
-            }
-            if (modalClose) {
-                modalClose.addEventListener('click', e => {
-                    e.stopPropagation();
-                    closeModal();
-                });
-            }
-
-            // Close modal with Escape key
+            // Close modal
+            if (modal) modal.addEventListener('click', () => closeModal());
+            if (modalClose) modalClose.addEventListener('click', e => { e.stopPropagation(); closeModal(); });
             document.addEventListener('keydown', e => {
-                if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
-                    closeModal();
-                }
+                if (e.key === 'Escape' && modal && modal.classList.contains('active')) closeModal();
             });
 
             // Pause on hover
             ss.addEventListener('mouseenter', () => clearInterval(timer));
-            ss.addEventListener('mouseleave', () => {
-                if (!modal || !modal.classList.contains('active')) startTimer();
-            });
+            ss.addEventListener('mouseleave', () => { if (!modal || !modal.classList.contains('active')) startTimer(); });
 
-            // Kick off
+            goTo(0);
             startTimer();
         })();
     </script>

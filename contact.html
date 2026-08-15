@@ -34,6 +34,9 @@
         .page-hero-content {
             position: relative;
             z-index: 1;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
         }
 
         .page-hero-content h1 {
@@ -50,9 +53,8 @@
         }
 
         .contact-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.3fr;
-            gap: 48px;
+            max-width: 620px;
+            margin: 0 auto;
         }
 
         .contact-info-card {
@@ -388,6 +390,23 @@
                                 <div>Chat with Us on WhatsApp</div>
                             </div>
                         </a>
+
+                        <!-- Register & Social Links -->
+                        <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+                            <a href="https://forms.gle/bNM45X8MX9pLQBVm6" target="_blank"
+                                style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--warm-gold),#F4C23B);color:var(--navy-blue);padding:10px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:0.9rem;transition:all 0.3s;position:relative;z-index:1;box-shadow:0 4px 15px rgba(233,185,73,0.4);">
+                                <i class="fas fa-pencil-alt"></i> Click to Register
+                            </a>
+                            <a href="https://youtube.com/@parikshaparikrama?si=8oB_BQBlmDnVdDeB" target="_blank"
+                                style="display:inline-flex;align-items:center;gap:8px;background:#FF0000;color:white;padding:10px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:0.9rem;transition:all 0.3s;position:relative;z-index:1;">
+                                <i class="fab fa-youtube"></i> YouTube
+                            </a>
+                            <a href="https://www.instagram.com/parikshaparikrama?utm_source=qr&igsh=MXJpd3F6d2R5d2NocA=="
+                                target="_blank"
+                                style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:white;padding:10px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:0.9rem;transition:all 0.3s;position:relative;z-index:1;">
+                                <i class="fab fa-instagram"></i> Instagram
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Working Hours -->
@@ -398,72 +417,6 @@
                         <div class="hours-row"><span class="day">Saturday</span><span class="time">9:00 AM – 9:00
                                 PM</span></div>
                         <div class="hours-row"><span class="day">Sunday</span><span class="time">Closed</span></div>
-                    </div>
-                </div>
-                <!-- Contact Form Card -->
-                <div class="contact-form-card">
-                    <!-- Form Area -->
-                    <div id="form-area">
-                        <h2>Send Us a Message</h2>
-                        <p class="sub">Fill in the form and we'll get back to you within 24 hours.</p>
-                        <div id="form-alert" class="alert" style="display:none;"></div>
-                        <form id="contact-form" onsubmit="handleContactForm(event)">
-                            <div class="form-row-2">
-                                <div class="form-group">
-                                    <label class="form-label">Full Name <span class="required">*</span></label>
-                                    <div class="input-group">
-                                        <i class="fas fa-user input-icon"></i>
-                                        <input type="text" id="c-name" class="form-input" placeholder="Your full name"
-                                            required>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Mobile Number <span class="required">*</span></label>
-                                    <div class="input-group">
-                                        <i class="fas fa-phone input-icon"></i>
-                                        <input type="tel" id="c-mobile" class="form-input" placeholder="10-digit mobile"
-                                            required>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">Email Address</label>
-                                <div class="input-group">
-                                    <i class="fas fa-envelope input-icon"></i>
-                                    <input type="email" id="c-email" class="form-input" placeholder="your@email.com">
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">I'm interested in</label>
-                                <select id="c-course" class="form-select">
-                                    <option value="">Select a course (optional)</option>
-                                    <option value="KSET">KSET Preparation</option>
-                                    <option value="UGC-NET">UGC-NET Preparation</option>
-                                    <option value="KARTET">KARTET Preparation</option>
-                                    <option value="Lecturers Exam">Lecturers Exam</option>
-                                    <option value="General Enquiry">General Enquiry</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">Message <span class="required">*</span></label>
-                                <textarea id="c-message" class="form-textarea" placeholder="Write your message here..."
-                                    rows="5" required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">
-                                <i class="fas fa-paper-plane"></i> Send Message
-                            </button>
-                        </form>
-                    </div>
-
-                    <!-- Success Message (Initially Hidden) -->
-                    <div class="success-msg" id="success-msg" style="display:none;">
-                        <div class="success-icon"><i class="fas fa-check"></i></div>
-                        <h3>Message Sent!</h3>
-                        <p>Thank you for reaching out. We'll get back to you shortly.</p>
-                        <a href="https://wa.me/917795606528" target="_blank" class="btn btn-primary"
-                            style="margin-top:24px;">
-                            <i class="fab fa-whatsapp"></i> Also Chat on WhatsApp
-                        </a>
                     </div>
                 </div>
             </div>
@@ -478,10 +431,10 @@
                     <div class="footer-logo">PARIKSHA <span>PARIKRAMA</span></div>
                     <p>Guiding minds, shaping futures through personalised mentorship for competitive exams.</p>
                     <div class="footer-socials">
-                        <a href="https://youtube.com/@parikshaparikrama" target="_blank"><i
+                        <a href="https://youtube.com/@parikshaparikrama?si=8oB_BQBlmDnVdDeB" target="_blank"><i
                                 class="fab fa-youtube"></i></a>
-                        <a href="https://www.instagram.com/parikshaparikrama" target="_blank"><i
-                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/parikshaparikrama?utm_source=qr&igsh=MXJpd3F6d2R5d2NocA=="
+                            target="_blank"><i class="fab fa-instagram"></i></a>
                         <a href="https://www.facebook.com/share/1Zv7dHxQeg/" target="_blank"><i
                                 class="fab fa-facebook"></i></a>
                         <a href="https://wa.me/917795606528" target="_blank"><i class="fab fa-whatsapp"></i></a>

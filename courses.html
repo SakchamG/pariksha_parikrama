@@ -89,28 +89,157 @@
     </section>
 
     <!-- Courses Section -->
-    <section class="courses-section">
+    <section class="courses-section" style="padding: 60px 0;">
         <div class="container">
-            <!-- Filter Tabs -->
-            <div class="filter-tabs" id="filter-tabs">
-                <button class="filter-tab active" onclick="filterCourses('all',this)">All Courses</button>
-                <button class="filter-tab" onclick="filterCourses('KSET',this)">KSET</button>
-                <button class="filter-tab" onclick="filterCourses('UGC-NET',this)">UGC-NET</button>
-                <button class="filter-tab" onclick="filterCourses('KARTET',this)">KARTET</button>
-                <button class="filter-tab" onclick="filterCourses('Lecturers Exam',this)">Lecturers Exam</button>
+            <!-- Section Heading -->
+            <div style="margin-bottom:40px;">
+                <h2 style="font-size:1.6rem;color:var(--navy-blue);font-family:'Playfair Display',serif;margin-bottom:8px;">🟢 Ongoing Courses</h2>
+                <p style="color:var(--medium-gray);font-size:0.95rem;">Currently active batches — enroll now to join mid-batch or next batch.</p>
             </div>
 
-            <!-- Loading -->
-            <div id="loading" class="loading-state"><div class="spinner"></div><p style="margin-top:16px;color:var(--medium-gray);">Loading courses...</p></div>
+            <!-- Ongoing Courses Grid -->
+            <div class="course-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-bottom:60px;">
 
-            <!-- Course Grid -->
-            <div class="course-grid" id="course-grid" style="display:none;"></div>
+                <!-- UGC-NET Ongoing -->
+                <div class="course-card-public">
+                    <div class="ccp-banner">
+                        <span class="ccp-cat">UGC-NET</span>
+                        <span class="big-icon">📘</span>
+                        <span style="position:absolute;top:16px;right:16px;background:#22c55e;color:white;font-size:0.7rem;font-weight:800;padding:4px 12px;border-radius:50px;">🟢 ONGOING</span>
+                    </div>
+                    <div class="ccp-body">
+                        <h2>UGC-NET June 2026 Batch</h2>
+                        <p>Comprehensive UGC-NET preparation covering Paper 1 and Paper 2 with expert faculty guidance, strategic planning, and previous year analysis.</p>
+                        <ul class="ccp-features">
+                            <li><i class="fas fa-calendar-alt"></i> Started: 1st August 2026</li>
+                            <li><i class="fas fa-clock"></i> Duration: 30 Days (50 Hours)</li>
+                            <li><i class="fas fa-rupee-sign"></i> Mode: Online Live Classes</li>
+                            <li><i class="fas fa-check-circle"></i> Paper 1 &amp; Paper 2 Coverage</li>
+                            <li><i class="fas fa-check-circle"></i> Mock Tests &amp; Previous Year Papers</li>
+                        </ul>
+                        <div class="ccp-actions">
+                            <a href="https://forms.gle/bNM45X8MX9pLQBVm6" target="_blank" class="btn btn-primary" style="flex:1;"><i class="fas fa-pencil-alt"></i> Register Now</a>
+                            <a href="https://wa.me/917795606528?text=Hi, I want to know more about the UGC-NET June 2026 course" target="_blank" class="btn btn-secondary"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
 
-            <!-- Empty State -->
-            <div id="empty-state" class="empty-state" style="display:none;">
-                <i class="fas fa-book-open"></i>
-                <h3>No Courses Available Yet</h3>
-                <p>New courses are being added. Contact us on WhatsApp to know more.</p>
+                <!-- KSET Ongoing -->
+                <div class="course-card-public">
+                    <div class="ccp-banner">
+                        <span class="ccp-cat">KSET</span>
+                        <span class="big-icon">🎓</span>
+                        <span style="position:absolute;top:16px;right:16px;background:#22c55e;color:white;font-size:0.7rem;font-weight:800;padding:4px 12px;border-radius:50px;">🟢 ONGOING</span>
+                    </div>
+                    <div class="ccp-body">
+                        <h2>KSET Preparation 2026</h2>
+                        <p>In-depth KSET preparation with subject-specific expert faculty, comprehensive study materials, and rigorous mock test series to maximize your score.</p>
+                        <ul class="ccp-features">
+                            <li><i class="fas fa-calendar-alt"></i> Batch: 2026 Session</li>
+                            <li><i class="fas fa-clock"></i> Duration: 2 Months</li>
+                            <li><i class="fas fa-rupee-sign"></i> Mode: Online Live Classes</li>
+                            <li><i class="fas fa-check-circle"></i> In-depth Subject Knowledge</li>
+                            <li><i class="fas fa-check-circle"></i> Mock Tests &amp; Revision Sessions</li>
+                        </ul>
+                        <div class="ccp-actions">
+                            <a href="https://forms.gle/bNM45X8MX9pLQBVm6" target="_blank" class="btn btn-primary" style="flex:1;"><i class="fas fa-pencil-alt"></i> Register Now</a>
+                            <a href="https://wa.me/917795606528?text=Hi, I want to know more about the KSET 2026 course" target="_blank" class="btn btn-secondary"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Upcoming Courses -->
+            <div style="margin-bottom:40px;">
+                <h2 style="font-size:1.6rem;color:var(--navy-blue);font-family:'Playfair Display',serif;margin-bottom:8px;">🔜 Upcoming Courses</h2>
+                <p style="color:var(--medium-gray);font-size:0.95rem;">Batches opening soon — register your interest to get notified first.</p>
+            </div>
+
+            <div class="course-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-bottom:60px;">
+
+                <!-- KARTET Upcoming -->
+                <div class="course-card-public" style="opacity:0.9;">
+                    <div class="ccp-banner">
+                        <span class="ccp-cat">KARTET</span>
+                        <span class="big-icon">📝</span>
+                        <span style="position:absolute;top:16px;right:16px;background:#f59e0b;color:white;font-size:0.7rem;font-weight:800;padding:4px 12px;border-radius:50px;">🔜 UPCOMING</span>
+                    </div>
+                    <div class="ccp-body">
+                        <h2>KARTET Preparation 2026</h2>
+                        <p>Karnataka TET preparation covering child development, language pedagogy, mathematics, and environmental studies — all designed for first-time clearance.</p>
+                        <ul class="ccp-features">
+                            <li><i class="fas fa-calendar-alt"></i> Starting: August 2026</li>
+                            <li><i class="fas fa-clock"></i> Duration: 2 Months</li>
+                            <li><i class="fas fa-rupee-sign"></i> Mode: Online Live Classes</li>
+                            <li><i class="fas fa-check-circle"></i> Child Development &amp; Pedagogy</li>
+                            <li><i class="fas fa-check-circle"></i> Language &amp; Maths Modules</li>
+                        </ul>
+                        <div class="ccp-actions">
+                            <a href="https://forms.gle/bNM45X8MX9pLQBVm6" target="_blank" class="btn btn-primary" style="flex:1;"><i class="fas fa-pencil-alt"></i> Pre-Register</a>
+                            <a href="https://wa.me/917795606528?text=Hi, I want to know more about the KARTET 2026 course" target="_blank" class="btn btn-secondary"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lecturers Exam Upcoming -->
+                <div class="course-card-public" style="opacity:0.9;">
+                    <div class="ccp-banner">
+                        <span class="ccp-cat">Lecturers Exam</span>
+                        <span class="big-icon">🏛️</span>
+                        <span style="position:absolute;top:16px;right:16px;background:#f59e0b;color:white;font-size:0.7rem;font-weight:800;padding:4px 12px;border-radius:50px;">🔜 UPCOMING</span>
+                    </div>
+                    <div class="ccp-body">
+                        <h2>Lecturers Exam Preparation 2026</h2>
+                        <p>Comprehensive Lecturers' Exam preparation with subject mastery, exam strategy, and a dedicated mock test series — designed for college-level aspirants in Karnataka.</p>
+                        <ul class="ccp-features">
+                            <li><i class="fas fa-calendar-alt"></i> Starting: September 2026</li>
+                            <li><i class="fas fa-clock"></i> Duration: 4 Months</li>
+                            <li><i class="fas fa-rupee-sign"></i> Mode: Online Live Classes</li>
+                            <li><i class="fas fa-check-circle"></i> Subject Mastery Modules</li>
+                            <li><i class="fas fa-check-circle"></i> Previous Year Analysis &amp; Mock Tests</li>
+                        </ul>
+                        <div class="ccp-actions">
+                            <a href="https://forms.gle/bNM45X8MX9pLQBVm6" target="_blank" class="btn btn-primary" style="flex:1;"><i class="fas fa-pencil-alt"></i> Pre-Register</a>
+                            <a href="https://wa.me/917795606528?text=Hi, I want to know more about the Lecturers Exam course" target="_blank" class="btn btn-secondary"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UGC-NET Oct 2026 Upcoming -->
+                <div class="course-card-public" style="opacity:0.9;">
+                    <div class="ccp-banner">
+                        <span class="ccp-cat">UGC-NET</span>
+                        <span class="big-icon">📘</span>
+                        <span style="position:absolute;top:16px;right:16px;background:#f59e0b;color:white;font-size:0.7rem;font-weight:800;padding:4px 12px;border-radius:50px;">🔜 UPCOMING</span>
+                    </div>
+                    <div class="ccp-body">
+                        <h2>UGC-NET October 2026 Batch</h2>
+                        <p>Early admission open for the upcoming October 2026 UGC-NET batch. Secure your seat now for the most comprehensive coaching experience.</p>
+                        <ul class="ccp-features">
+                            <li><i class="fas fa-calendar-alt"></i> Starting: October 2026</li>
+                            <li><i class="fas fa-clock"></i> Duration: 30 Days (50 Hours)</li>
+                            <li><i class="fas fa-rupee-sign"></i> Mode: Online Live Classes</li>
+                            <li><i class="fas fa-check-circle"></i> Paper 1 &amp; Paper 2 Coverage</li>
+                            <li><i class="fas fa-check-circle"></i> Research Methodology &amp; Teaching Aptitude</li>
+                        </ul>
+                        <div class="ccp-actions">
+                            <a href="https://forms.gle/bNM45X8MX9pLQBVm6" target="_blank" class="btn btn-primary" style="flex:1;"><i class="fas fa-pencil-alt"></i> Pre-Register</a>
+                            <a href="https://wa.me/917795606528?text=Hi, I want to know more about the UGC-NET October 2026 course" target="_blank" class="btn btn-secondary"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Social Follow Strip -->
+            <div style="text-align:center;padding:32px;background:linear-gradient(135deg,var(--navy-blue),var(--deep-maroon));border-radius:20px;margin-bottom:20px;">
+                <p style="color:rgba(255,255,255,0.9);font-size:1.05rem;font-weight:600;margin-bottom:16px;">📲 Stay Updated — Follow Us on Social Media</p>
+                <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+                    <a href="https://youtube.com/@parikshaparikrama?si=8oB_BQBlmDnVdDeB" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#FF0000;color:white;padding:12px 24px;border-radius:50px;text-decoration:none;font-weight:700;"><i class="fab fa-youtube"></i> YouTube</a>
+                    <a href="https://www.instagram.com/parikshaparikrama?utm_source=qr&igsh=MXJpd3F6d2R5d2NocA==" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:white;padding:12px 24px;border-radius:50px;text-decoration:none;font-weight:700;"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="https://wa.me/917795606528" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#25D366;color:white;padding:12px 24px;border-radius:50px;text-decoration:none;font-weight:700;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
             </div>
         </div>
     </section>
@@ -121,7 +250,7 @@
             <h2>Ready to Start Your Preparation?</h2>
             <p>Join our expert-led programmes and take the next step towards clearing your dream exam.</p>
             <div class="cta-btns">
-                <a href="login.html" class="btn btn-gold btn-lg"><i class="fas fa-user-plus"></i> Create Account</a>
+                <a href="https://forms.gle/bNM45X8MX9pLQBVm6" target="_blank" class="btn btn-gold btn-lg"><i class="fas fa-pencil-alt"></i> Click to Register</a>
                 <a href="https://wa.me/917795606528?text=Hi, I want to enroll in a course at Pariksha Parikrama" target="_blank" class="btn btn-lg" style="background:rgba(255,255,255,0.15);color:white;border:2px solid rgba(255,255,255,0.3);"><i class="fab fa-whatsapp"></i> Chat with Us</a>
             </div>
         </div>
@@ -135,8 +264,8 @@
                     <div class="footer-logo">PARIKSHA <span>PARIKRAMA</span></div>
                     <p>Guiding minds, shaping futures through personalised mentorship for competitive exams.</p>
                     <div class="footer-socials">
-                        <a href="https://youtube.com/@parikshaparikrama" target="_blank"><i class="fab fa-youtube"></i></a>
-                        <a href="https://www.instagram.com/parikshaparikrama" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com/@parikshaparikrama?si=8oB_BQBlmDnVdDeB" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/parikshaparikrama?utm_source=qr&igsh=MXJpd3F6d2R5d2NocA==" target="_blank"><i class="fab fa-instagram"></i></a>
                         <a href="https://www.facebook.com/share/1Zv7dHxQeg/" target="_blank"><i class="fab fa-facebook"></i></a>
                         <a href="https://wa.me/917795606528" target="_blank"><i class="fab fa-whatsapp"></i></a>
                     </div>
@@ -152,12 +281,12 @@
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Courses</h4>
+                    <h4>Follow Us</h4>
                     <ul>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> KSET</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> UGC-NET</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> KARTET</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Lecturers Exam</a></li>
+                        <li><a href="https://youtube.com/@parikshaparikrama?si=8oB_BQBlmDnVdDeB" target="_blank"><i class="fab fa-youtube" style="color:#FF0000;"></i> YouTube</a></li>
+                        <li><a href="https://www.instagram.com/parikshaparikrama?utm_source=qr&igsh=MXJpd3F6d2R5d2NocA==" target="_blank"><i class="fab fa-instagram" style="color:#E1306C;"></i> Instagram</a></li>
+                        <li><a href="https://wa.me/917795606528" target="_blank"><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp</a></li>
+                        <li><a href="https://forms.gle/bNM45X8MX9pLQBVm6" target="_blank"><i class="fas fa-pencil-alt"></i> Register Now</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">

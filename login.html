@@ -199,11 +199,13 @@
         import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
         import { auth } from './js/firebase-config.js';
 
+        let isSigningUp = false;
+
         // Redirect if already logged in — but check isActive first to avoid redirect loops
         onAuthStateChanged(auth, async (user) => {
+            if (isSigningUp) return;
             if (user) {
                 document.cookie = "logged_in=true; path=/; max-age=31536000; SameSite=Lax";
-                // If we arrived here because of an inactive account, sign out & show message
                 const params = new URLSearchParams(window.location.search);
                 if (params.get('reason') === 'inactive') {
                     const { signOut } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js");
@@ -216,7 +218,6 @@
                 if (role === 'admin') {
                     window.location.href = 'admin/dashboard.html';
                 } else if (role === 'student') {
-                    // Check isActive before redirecting student — prevents the loop
                     const profile = await getUserProfile(user.uid);
                     if (profile && profile.isActive === false) {
                         const { signOut } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js");
@@ -226,7 +227,6 @@
                         window.location.href = 'student/dashboard.html';
                     }
                 } else {
-                    // Role is null/unknown — no Firestore profile found
                     const { signOut } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js");
                     await signOut(auth);
                     showAlert('Your profile was not found. Please contact the admin.', 'error');
@@ -268,12 +268,6 @@
         }
         function hideAlert() { document.getElementById('auth-alert').style.display = 'none'; }
 
-        function setLoading(btnId, loading) {
-            const btn = document.getElementById(btnId);
-            btn.disabled = loading;
-            btn.innerHTML = loading ? '<i class="fas fa-spinner fa-spin"></i> Please wait...' : btn.dataset.original;
-        }
-
         // Login
         window.handleLogin = async (e) => {
             e.preventDefault();
@@ -287,7 +281,7 @@
                 const pass = document.getElementById('login-password').value;
                 const user = await loginUser(email, pass);
                 const profile = await getUserProfile(user.uid);
-                if (!profile) throw new Error('Account not found.');
+                if (!profile) throw new Error('Account profile not found.');
                 if (profile.role === 'admin') {
                     window.location.href = 'admin/dashboard.html';
                 } else {
@@ -305,10 +299,25 @@
             }
         };
 
+        // Admin Master Key Login
+        window.handleAdminLogin = (e) => {
+            e.preventDefault();
+            hideAlert();
+            const passkey = document.getElementById('admin-passkey').value;
+            try {
+                loginAdminWithKey(passkey);
+                showAlert('Admin Passkey Accepted! Redirecting...', 'success');
+                setTimeout(() => { window.location.href = 'admin/dashboard.html'; }, 600);
+            } catch (err) {
+                showAlert(err.message || 'Invalid Admin Passkey.');
+            }
+        };
+
         // Signup
         window.handleSignup = async (e) => {
             e.preventDefault();
             hideAlert();
+            isSigningUp = true;
             const btn = document.getElementById('signup-btn');
             const orig = btn.innerHTML;
             btn.disabled = true;
@@ -320,9 +329,12 @@
                 const pass = document.getElementById('signup-password').value;
                 if (mobile.length !== 10 || !/^\d+$/.test(mobile)) throw new Error('Enter a valid 10-digit mobile number.');
                 await signupStudent(email, pass, name, mobile);
-                showAlert('Account created! Please login now.', 'success');
-                setTimeout(() => switchTab('login'), 1500);
+                showAlert('Account created! Redirecting to student dashboard...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'student/dashboard.html';
+                }, 1000);
             } catch (err) {
+                isSigningUp = false;
                 let msg = 'Signup failed. Please try again.';
                 if (err.code === 'auth/email-already-in-use') msg = 'This email is already registered. Please login.';
                 else if (err.code === 'auth/weak-password') msg = 'Password must be at least 6 characters.';
