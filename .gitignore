@@ -1,0 +1,8 @@
+# Credentials
+serviceAccountKey.json
+*serviceAccountKey*.json
+firebase-admin-reset/serviceAccountKey.json
+
+# Reset script node_modules
+firebase-admin-reset/node_modules/
+

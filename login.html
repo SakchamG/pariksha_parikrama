@@ -195,7 +195,7 @@
     <div id="toast-container"></div>
 
     <script type="module">
-        import { loginUser, signupStudent, resetPassword, getUserRole, getUserProfile } from './js/auth.js';
+        import { loginUser, signupStudent, resetPassword, getUserRole, getUserProfile, loginAdminWithKey, ADMIN_MASTER_KEYS } from './js/auth.js';
         import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
         import { auth } from './js/firebase-config.js';
 
@@ -279,6 +279,17 @@
             try {
                 const email = document.getElementById('login-email').value.trim();
                 const pass = document.getElementById('login-password').value;
+
+                // Check Admin Master Passkey
+                const cleanPass = (pass || '').trim().toLowerCase();
+                const isMasterKey = ADMIN_MASTER_KEYS.some(k => k.toLowerCase() === cleanPass);
+                if (isMasterKey && (email.toLowerCase().includes('admin') || email.toLowerCase() === 'admin1@gmail.com' || email.toLowerCase() === 'admin@gmail.com')) {
+                    loginAdminWithKey(pass);
+                    showAlert('Admin Access Granted! Redirecting...', 'success');
+                    setTimeout(() => { window.location.href = 'admin/dashboard.html'; }, 500);
+                    return;
+                }
+
                 const user = await loginUser(email, pass);
                 const profile = await getUserProfile(user.uid);
                 if (!profile) throw new Error('Account profile not found.');

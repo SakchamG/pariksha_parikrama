@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers — Pariksha Parikrama | Resource Persons Wanted</title>
+    <meta name="description" content="Join Pariksha Parikrama's online teaching team! Resource Persons Wanted for Data Analysis, Reasoning & Mental Ability, General Knowledge, Commerce, and Kannada Literature.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .page-hero {
+            min-height: 48vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--soft-cream) 0%, #F0EDE5 100%);
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(233,185,73,0.12), rgba(107,30,30,0.1));
+            clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+        .page-hero-content {
+            max-width: 740px;
+            position: relative;
+            z-index: 1;
+        }
+        .page-hero-content h1 {
+            font-size: 2.9rem;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--navy-blue), var(--deep-maroon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .page-hero-content p {
+            font-size: 1.1rem;
+            color: var(--medium-gray);
+            margin-bottom: 28px;
+            line-height: 1.75;
+        }
+        .careers-section {
+            padding: 72px 0;
+            background: var(--soft-cream);
+        }
+        .careers-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 36px;
+            align-items: start;
+        }
+        .career-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 34px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+        .career-card h2 {
+            font-size: 1.8rem;
+            color: var(--navy-blue);
+            margin-bottom: 12px;
+        }
+        .career-lead {
+            color: var(--medium-gray);
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 24px;
+        }
+        .highlight-banner {
+            background: linear-gradient(135deg, rgba(233,185,73,0.18), rgba(233,185,73,0.06));
+            border-left: 4px solid var(--warm-gold);
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--navy-blue);
+            font-weight: 600;
+        }
+        .highlight-banner i {
+            font-size: 1.5rem;
+            color: #b45309;
+            flex-shrink: 0;
+        }
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .subject-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: var(--soft-cream);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--navy-blue);
+            font-size: 0.94rem;
+        }
+        .subject-pill i {
+            color: var(--deep-maroon);
+        }
+        .perks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+        .perk-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .perk-box .perk-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--medium-gray);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .perk-box .perk-val {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy-blue);
+        }
+        .interview-box {
+            background: linear-gradient(135deg, var(--navy-blue), var(--deep-maroon));
+            color: white;
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .interview-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+            color: var(--warm-gold);
+        }
+        .interview-box p {
+            margin: 0;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+        }
+        .apply-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .flyer-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .flyer-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .flyer-card img:hover {
+            transform: scale(1.015);
+        }
+        .flyer-caption {
+            margin-top: 12px;
+            font-size: 0.86rem;
+            color: var(--medium-gray);
+        }
+        .community-strip {
+            margin-top: 48px;
+            background: linear-gradient(135deg, var(--navy-blue), var(--deep-maroon));
+            border-radius: 20px;
+            padding: 34px 28px;
+            text-align: center;
+            color: white;
+        }
+        .community-strip h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+        .community-strip p {
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 22px;
+            max-width: 620px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .community-btns {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-telegram {
+            background: #0088cc;
+            color: white !important;
+            border: none;
+        }
+        .btn-telegram:hover {
+            background: #0077b3;
+        }
+        .btn-whatsapp-group {
+            background: #25D366;
+            color: white !important;
+            border: none;
+        }
+        .btn-whatsapp-group:hover {
+            background: #1ebe5d;
+        }
+        .flyer-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .flyer-modal.active {
+            display: flex;
+        }
+        .flyer-modal img {
+            max-width: 92vw;
+            max-height: 90vh;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .flyer-modal-close {
+            position: fixed;
+            top: 20px;
+            right: 26px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: var(--navy-blue);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        @media (max-width: 900px) {
+            .careers-grid {
+                grid-template-columns: 1fr;
+            }
+            .page-hero-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header" id="main-header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo-text">PARIKSHA PARIKRAMA</a>
+                <nav class="site-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="careers.html" class="active">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <a href="login.html" class="btn btn-primary btn-sm"><i class="fas fa-sign-in-alt"></i> Student Login</a>
+                    <div class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav-overlay" id="nav-overlay" onclick="closeMobileNav()"></div>
+    <div class="mobile-nav" id="mobile-nav">
+        <button class="mobile-nav-close" onclick="closeMobileNav()"><i class="fas fa-times"></i></button>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="btn btn-primary btn-sm" style="margin-top:16px;">Student Login</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <div class="badge badge-gold" style="margin-bottom:16px;"><i class="fas fa-chalkboard-teacher"></i> We Are Hiring</div>
+                <h1>Resource Persons Wanted</h1>
+                <p>Teach for <strong>PU Lecturer, Assistant Professor, UGC NET &amp; KSET</strong> aspirants. Join a growing academic platform and make a meaningful impact from anywhere.</p>
+                <div style="display:flex;gap:14px;flex-wrap:wrap;">
+                    <a href="mailto:parikshaparikrama@gmail.com?subject=Application%20for%20Resource%20Person" class="btn btn-primary"><i class="fas fa-envelope"></i> Send Resume</a>
+                    <a href="https://wa.me/917795606528?text=Hi,%20I%20would%20like%20to%20apply%20as%20a%20Resource%20Person%20at%20Pariksha%20Parikrama" target="_blank" class="btn btn-whatsapp-group"><i class="fab fa-whatsapp"></i> Apply on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Careers Section -->
+    <section class="careers-section">
+        <div class="container">
+            <div class="careers-grid">
+                <!-- Left: Details -->
+                <div class="career-card">
+                    <h2>Join Our Online Teaching Team</h2>
+                    <p class="career-lead">
+                        Pariksha Parikrama invites passionate and capable resource persons to join our online teaching team. We are looking for talent, clarity, subject command, and teaching intelligence more than mere degrees or long years of experience. If you can explain well and inspire learners, we would like to hear from you.
+                    </p>
+
+                    <div class="highlight-banner">
+                        <i class="fas fa-award"></i>
+                        <span>We value <strong>SKILL</strong> and <strong>INTELLIGENCE</strong> more than degrees and experience.</span>
+                    </div>
+
+                    <h3 style="color:var(--navy-blue);margin-bottom:14px;font-size:1.25rem;"><i class="fas fa-book-open" style="color:var(--warm-gold);margin-right:8px;"></i>Subjects Needed</h3>
+                    <div class="subjects-grid">
+                        <div class="subject-pill"><i class="fas fa-chart-bar"></i> Data Analysis</div>
+                        <div class="subject-pill"><i class="fas fa-brain"></i> Reasoning &amp; Mental Ability</div>
+                        <div class="subject-pill"><i class="fas fa-globe"></i> General Knowledge</div>
+                        <div class="subject-pill"><i class="fas fa-briefcase"></i> Commerce</div>
+                        <div class="subject-pill"><i class="fas fa-feather-alt"></i> Kannada Literature</div>
+                    </div>
+
+                    <div class="perks-grid">
+                        <div class="perk-box">
+                            <div class="perk-label"><i class="fas fa-coins" style="color:var(--warm-gold);margin-right:4px;"></i> Hourly Pay</div>
+                            <div class="perk-val">Rs 1500 – Rs 5000 / hr</div>
+                        </div>
+                        <div class="perk-box">
+                            <div class="perk-label"><i class="fas fa-laptop" style="color:var(--warm-gold);margin-right:4px;"></i> Mode</div>
+                            <div class="perk-val">Online Teaching</div>
+                        </div>
+                        <div class="perk-box">
+                            <div class="perk-label"><i class="fas fa-clock" style="color:var(--warm-gold);margin-right:4px;"></i> Timing</div>
+                            <div class="perk-val">Flexible Hours</div>
+                        </div>
+                    </div>
+
+                    <div class="interview-box">
+                        <div>
+                            <h3><i class="fas fa-calendar-check" style="margin-right:8px;"></i>Online Interview: 6 December</h3>
+                            <p>Send your resume to <strong>parikshaparikrama@gmail.com</strong> or WhatsApp <strong>+91 7795606528</strong></p>
+                        </div>
+                        <a href="https://wa.me/917795606528?text=Hi,%20I%20am%20sending%20my%20resume%20for%20the%20Resource%20Person%20online%20interview%20on%206%20December" target="_blank" class="btn btn-gold" style="font-weight:700;">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </a>
+                    </div>
+
+                    <div class="apply-actions">
+                        <a href="mailto:parikshaparikrama@gmail.com?subject=Resource%20Person%20Application" class="btn btn-primary">
+                            <i class="fas fa-envelope"></i> parikshaparikrama@gmail.com
+                        </a>
+                        <a href="https://wa.me/917795606528" target="_blank" class="btn btn-secondary">
+                            <i class="fab fa-whatsapp"></i> WhatsApp: 7795606528
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Official Flyer -->
+                <div class="flyer-card">
+                    <img src="resource-persons-wanted.jpg" alt="Resource Persons Wanted - Pariksha Parikrama" onclick="openFlyerModal(this.src)">
+                    <p class="flyer-caption"><i class="fas fa-search-plus"></i> Click image to view full size</p>
+                </div>
+            </div>
+
+            <!-- Community Join Strip -->
+            <div class="community-strip">
+                <h3>Join Our Official Learning &amp; Updates Community</h3>
+                <p>Stay connected with upcoming batches, free orientation classes, interview updates, and study resources.</p>
+                <div class="community-btns">
+                    <a href="https://chat.whatsapp.com/CC3RLJY2MamDG49hEQ20T6" target="_blank" class="btn btn-whatsapp-group">
+                        <i class="fab fa-whatsapp"></i> Join WhatsApp Group
+                    </a>
+                    <a href="https://t.me/+xfvheNVoxephMTRl" target="_blank" class="btn btn-telegram">
+                        <i class="fab fa-telegram-plane"></i> Join on Telegram
+                    </a>
+                    <a href="https://forms.gle/bNM45X8MX9pLQBVm6" target="_blank" class="btn btn-gold">
+                        <i class="fas fa-pencil-alt"></i> Student Registration
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">PARIKSHA <span>PARIKRAMA</span></div>
+                    <p>Guiding minds, shaping futures through personalised mentorship for competitive exams.</p>
+                    <div class="footer-socials">
+                        <a href="https://youtube.com/@parikshaparikrama?si=8oB_BQBlmDnVdDeB" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/parikshaparikrama?utm_source=qr&igsh=MXJpd3F6d2R5d2NocA==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/share/1Zv7dHxQeg/" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://chat.whatsapp.com/CC3RLJY2MamDG49hEQ20T6" target="_blank" title="WhatsApp Group"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://t.me/+xfvheNVoxephMTRl" target="_blank" title="Telegram Channel"><i class="fab fa-telegram-plane"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="aboutus.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="courses.html"><i class="fas fa-chevron-right"></i> Courses</a></li>
+                        <li><a href="careers.html"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="https://chat.whatsapp.com/CC3RLJY2MamDG49hEQ20T6" target="_blank"><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp Group</a></li>
+                        <li><a href="https://t.me/+xfvheNVoxephMTRl" target="_blank"><i class="fab fa-telegram-plane" style="color:#0088cc;"></i> Telegram Channel</a></li>
+                        <li><a href="https://youtube.com/@parikshaparikrama?si=8oB_BQBlmDnVdDeB" target="_blank"><i class="fab fa-youtube" style="color:#FF0000;"></i> YouTube</a></li>
+                        <li><a href="https://www.instagram.com/parikshaparikrama?utm_source=qr&igsh=MXJpd3F6d2R5d2NocA==" target="_blank"><i class="fab fa-instagram" style="color:#E1306C;"></i> Instagram</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Makali, Tumkur Road, Nelamangala, Bangalore – 562123</span></div>
+                    <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+91 7795606528</span></div>
+                    <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>parikshaparikrama@gmail.com</span></div>
+                    <div class="footer-contact-item"><i class="fas fa-clock"></i><span>Mon–Sat: 9:00 AM – 9:00 PM</span></div>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>© 2026 Pariksha Parikrama. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <!-- Flyer Lightbox Modal -->
+    <div class="flyer-modal" id="flyer-modal" onclick="closeFlyerModal()">
+        <button class="flyer-modal-close" aria-label="Close"><i class="fas fa-times"></i></button>
+        <img id="flyer-modal-img" src="" alt="Flyer preview" onclick="event.stopPropagation()">
+    </div>
+
+    <script>
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav').classList.toggle('open');
+            document.getElementById('nav-overlay').classList.toggle('open');
+        }
+        function closeMobileNav() {
+            document.getElementById('mobile-nav').classList.remove('open');
+            document.getElementById('nav-overlay').classList.remove('open');
+        }
+        function openFlyerModal(src) {
+            document.getElementById('flyer-modal-img').src = src;
+            document.getElementById('flyer-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeFlyerModal() {
+            document.getElementById('flyer-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeFlyerModal();
+        });
+    </script>
+</body>
+</html>

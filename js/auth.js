@@ -51,11 +51,12 @@ export async function loginUser(email, password) {
 }
 
 // --- Admin Master Passkey Login ---
-export const ADMIN_MASTER_KEYS = ['PARIKSHA@ADMIN2026', 'PARIKSHA2026', 'admin123', 'admin'];
+export const ADMIN_MASTER_KEYS = ['Admin123', 'admin123', 'admin', 'PARIKSHA@ADMIN2026', 'PARIKSHA2026'];
 
 export function loginAdminWithKey(passkey) {
-    const cleanKey = (passkey || '').trim();
-    if (ADMIN_MASTER_KEYS.includes(cleanKey)) {
+    const cleanKey = (passkey || '').trim().toLowerCase();
+    const isMatch = ADMIN_MASTER_KEYS.some(k => k.toLowerCase() === cleanKey);
+    if (isMatch) {
         localStorage.setItem('admin_master_session', 'true');
         document.cookie = "logged_in=true; path=/; max-age=31536000; SameSite=Lax";
         return { uid: 'admin-master', email: 'admin@parikshaparikrama.com', role: 'admin' };
