@@ -2347,6 +2347,212 @@
         <div class="hero-bg"></div>
     </section>
 
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Student Success Stories</h2>
+                <p>Real achievements from our dedicated students</p>
+            </div>
+
+            <!-- ── Success Photo Carousel: 3-in-a-row, scrolls one at a time ── -->
+            <div class="success-slideshow" id="success-slideshow">
+                <!-- Counter top-right -->
+                <div class="success-counter">
+                    <span id="success-current">1</span> / <span id="success-total">5</span>
+                </div>
+
+                <!-- Horizontal scrolling track -->
+                <div class="success-slides-track" id="success-slides-track">
+                    <div class="success-slide" data-index="0">
+                        <img src="success/1.png" alt="Student Success 1" loading="lazy">
+                    </div>
+                    <div class="success-slide" data-index="1">
+                        <img src="success/2.png" alt="Student Success 2" loading="lazy">
+                    </div>
+                    <div class="success-slide" data-index="2">
+                        <img src="success/3.png" alt="Student Success 3" loading="lazy">
+                    </div>
+                    <div class="success-slide" data-index="3">
+                        <img src="success/4.png" alt="Student Success 4" loading="lazy">
+                    </div>
+                    <div class="success-slide" data-index="4">
+                        <img src="success/5.png" alt="Student Success 5" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Label bottom-left -->
+                <div class="success-label">
+                    <i class="fas fa-trophy"></i> Our Achievers
+                    <span style="font-size:0.75rem;opacity:0.85;margin-left:6px;"><i class="fas fa-search-plus"></i> Click to enlarge</span>
+                </div>
+
+                <!-- Arrows -->
+                <button class="success-arrow s-prev" id="success-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+                <button class="success-arrow s-next" id="success-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <!-- Dot nav below the slideshow -->
+            <div class="success-dots" id="success-dots" style="margin-bottom:30px;">
+                <span class="success-dot active" data-index="0"></span>
+                <span class="success-dot" data-index="1"></span>
+                <span class="success-dot" data-index="2"></span>
+                <span class="success-dot" data-index="3"></span>
+                <span class="success-dot" data-index="4"></span>
+            </div>
+
+    <!-- Success Image Lightbox Modal -->
+    <div class="success-modal" id="success-modal" aria-hidden="true">
+        <div class="success-modal-overlay"></div>
+        <div class="success-modal-container">
+            <button class="success-modal-close" id="success-modal-close" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <img src="" alt="Student Success Story Full View" id="success-modal-img">
+            <div class="success-modal-caption">
+                <span><i class="fas fa-trophy"></i> Student Success Story</span>
+                <span class="close-hint">(Click anywhere to return)</span>
+            </div>
+        </div>
+    </div>
+            <!-- ── End Slideshow ── -->
+
+            <div class="testimonial-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:40px;">
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        The mentorship at Pariksha Parikrama transformed my approach to competitive exams. The
+                        personalized guidance helped me clear KSET in my first attempt with excellent scores. Highly recommended to anyone preparing for state-level exams!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div>
+                            <h4>Rohit Sharma <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>KSET Qualified, 2023</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        The live sessions were incredibly helpful for me as a working professional. The structured study plan and dedicated support system helped me pass UGC-NET on my very first attempt.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PS</div>
+                        <div>
+                            <h4>Priya S. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>UGC-NET Qualified, 2024</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        The faculty's deep subject knowledge and strategic approach to exam preparation made all the
+                        difference in my journey. The comprehensive materials and mock tests were absolutely exceptional!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AK</div>
+                        <div>
+                            <h4>Anil Kumar <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>College Lecturer, Karnataka</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        Pariksha Parikrama's KARTET course was exactly what I needed. The pedagogy modules were brilliantly designed, and I cleared the exam with a great score. The mentors are truly dedicated!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div>
+                            <h4>Sunitha M. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>KARTET Qualified, 2024</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        I had failed twice before joining Pariksha Parikrama. Their systematic approach and previous-year paper analysis helped me finally crack KSET. The faculty is approachable and always ready to help.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">VR</div>
+                        <div>
+                            <h4>Vijay R. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>KSET Qualified, 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        The teaching methodology here is exceptional. Complex topics are broken down in the simplest way possible. I cleared my Lecturers' Exam in 2025 and I owe it entirely to the team at Pariksha Parikrama!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">NP</div>
+                        <div>
+                            <h4>Nandini P. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>Lecturers Exam Qualified, 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        Very affordable and comprehensive! The YouTube videos and live classes complement each other perfectly. I especially loved the mock tests and doubt-clearing sessions. Best coaching for UGC-NET!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">KG</div>
+                        <div>
+                            <h4>Kavya G. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>UGC-NET Aspirant</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        I joined the KSET batch just 45 days before the exam and still managed to clear it, thanks to the focused guidance and daily revision sessions. The mentors knew exactly where to focus their efforts!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RM</div>
+                        <div>
+                            <h4>Ravi M. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>KSET Qualified, 2024</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="padding:32px;">
+                    <div class="testimonial-text">
+                        ⭐⭐⭐⭐⭐<br><br>
+                        Pariksha Parikrama is a gem for Karnataka aspirants. The subject-specific focus, quality study material, and continuous follow-up from mentors make it stand out from other coaching institutes.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DL</div>
+                        <div>
+                            <h4>Deepa L. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
+                            <p>KARTET & KSET Qualified</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Social Follow Banner -->
+            <div style="text-align:center;margin-top:50px;padding:36px;background:linear-gradient(135deg,var(--navy-blue),var(--deep-maroon));border-radius:20px;">
+                <p style="color:rgba(255,255,255,0.8);font-size:1rem;margin-bottom:16px;">Follow our success stories on social media</p>
+                <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+                    <a href="https://youtube.com/@parikshaparikrama?si=8oB_BQBlmDnVdDeB" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#FF0000;color:white;padding:12px 24px;border-radius:50px;text-decoration:none;font-weight:700;transition:all 0.3s;">
+                        <i class="fab fa-youtube" style="font-size:1.3rem;"></i> YouTube
+                    </a>
+                    <a href="https://www.instagram.com/parikshaparikrama?utm_source=qr&igsh=MXJpd3F6d2R5d2NocA==" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:white;padding:12px 24px;border-radius:50px;text-decoration:none;font-weight:700;transition:all 0.3s;">
+                        <i class="fab fa-instagram" style="font-size:1.3rem;"></i> Instagram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Announcement Section -->
     <section class="announcement-section">
         <div class="container">
@@ -2742,212 +2948,6 @@
                     <div data-label="Start Date">31 Oct 2025</div>
                     <div data-label="Duration">2 Month</div>
                     <div data-label="Status"><span class="status-badge status-closed">Closed</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section class="testimonials" id="testimonials">
-        <div class="container">
-            <div class="section-title">
-                <h2>Student Success Stories</h2>
-                <p>Real achievements from our dedicated students</p>
-            </div>
-
-            <!-- ── Success Photo Carousel: 3-in-a-row, scrolls one at a time ── -->
-            <div class="success-slideshow" id="success-slideshow">
-                <!-- Counter top-right -->
-                <div class="success-counter">
-                    <span id="success-current">1</span> / <span id="success-total">5</span>
-                </div>
-
-                <!-- Horizontal scrolling track -->
-                <div class="success-slides-track" id="success-slides-track">
-                    <div class="success-slide" data-index="0">
-                        <img src="success/1.png" alt="Student Success 1" loading="lazy">
-                    </div>
-                    <div class="success-slide" data-index="1">
-                        <img src="success/2.png" alt="Student Success 2" loading="lazy">
-                    </div>
-                    <div class="success-slide" data-index="2">
-                        <img src="success/3.png" alt="Student Success 3" loading="lazy">
-                    </div>
-                    <div class="success-slide" data-index="3">
-                        <img src="success/4.png" alt="Student Success 4" loading="lazy">
-                    </div>
-                    <div class="success-slide" data-index="4">
-                        <img src="success/5.png" alt="Student Success 5" loading="lazy">
-                    </div>
-                </div>
-
-                <!-- Label bottom-left -->
-                <div class="success-label">
-                    <i class="fas fa-trophy"></i> Our Achievers
-                    <span style="font-size:0.75rem;opacity:0.85;margin-left:6px;"><i class="fas fa-search-plus"></i> Click to enlarge</span>
-                </div>
-
-                <!-- Arrows -->
-                <button class="success-arrow s-prev" id="success-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
-                <button class="success-arrow s-next" id="success-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
-            </div>
-
-            <!-- Dot nav below the slideshow -->
-            <div class="success-dots" id="success-dots" style="margin-bottom:30px;">
-                <span class="success-dot active" data-index="0"></span>
-                <span class="success-dot" data-index="1"></span>
-                <span class="success-dot" data-index="2"></span>
-                <span class="success-dot" data-index="3"></span>
-                <span class="success-dot" data-index="4"></span>
-            </div>
-
-    <!-- Success Image Lightbox Modal -->
-    <div class="success-modal" id="success-modal" aria-hidden="true">
-        <div class="success-modal-overlay"></div>
-        <div class="success-modal-container">
-            <button class="success-modal-close" id="success-modal-close" aria-label="Close modal">
-                <i class="fas fa-times"></i>
-            </button>
-            <img src="" alt="Student Success Story Full View" id="success-modal-img">
-            <div class="success-modal-caption">
-                <span><i class="fas fa-trophy"></i> Student Success Story</span>
-                <span class="close-hint">(Click anywhere to return)</span>
-            </div>
-        </div>
-    </div>
-            <!-- ── End Slideshow ── -->
-
-            <div class="testimonial-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:40px;">
-                <div class="testimonial-card" style="padding:32px;">
-                    <div class="testimonial-text">
-                        ⭐⭐⭐⭐⭐<br><br>
-                        The mentorship at Pariksha Parikrama transformed my approach to competitive exams. The
-                        personalized guidance helped me clear KSET in my first attempt with excellent scores. Highly recommended to anyone preparing for state-level exams!
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">RS</div>
-                        <div>
-                            <h4>Rohit Sharma <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
-                            <p>KSET Qualified, 2023</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card" style="padding:32px;">
-                    <div class="testimonial-text">
-                        ⭐⭐⭐⭐⭐<br><br>
-                        The live sessions were incredibly helpful for me as a working professional. The structured study plan and dedicated support system helped me pass UGC-NET on my very first attempt.
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">PS</div>
-                        <div>
-                            <h4>Priya S. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
-                            <p>UGC-NET Qualified, 2024</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card" style="padding:32px;">
-                    <div class="testimonial-text">
-                        ⭐⭐⭐⭐⭐<br><br>
-                        The faculty's deep subject knowledge and strategic approach to exam preparation made all the
-                        difference in my journey. The comprehensive materials and mock tests were absolutely exceptional!
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">AK</div>
-                        <div>
-                            <h4>Anil Kumar <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
-                            <p>College Lecturer, Karnataka</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card" style="padding:32px;">
-                    <div class="testimonial-text">
-                        ⭐⭐⭐⭐⭐<br><br>
-                        Pariksha Parikrama's KARTET course was exactly what I needed. The pedagogy modules were brilliantly designed, and I cleared the exam with a great score. The mentors are truly dedicated!
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">SM</div>
-                        <div>
-                            <h4>Sunitha M. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
-                            <p>KARTET Qualified, 2024</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card" style="padding:32px;">
-                    <div class="testimonial-text">
-                        ⭐⭐⭐⭐⭐<br><br>
-                        I had failed twice before joining Pariksha Parikrama. Their systematic approach and previous-year paper analysis helped me finally crack KSET. The faculty is approachable and always ready to help.
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">VR</div>
-                        <div>
-                            <h4>Vijay R. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
-                            <p>KSET Qualified, 2025</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card" style="padding:32px;">
-                    <div class="testimonial-text">
-                        ⭐⭐⭐⭐⭐<br><br>
-                        The teaching methodology here is exceptional. Complex topics are broken down in the simplest way possible. I cleared my Lecturers' Exam in 2025 and I owe it entirely to the team at Pariksha Parikrama!
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">NP</div>
-                        <div>
-                            <h4>Nandini P. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
-                            <p>Lecturers Exam Qualified, 2025</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card" style="padding:32px;">
-                    <div class="testimonial-text">
-                        ⭐⭐⭐⭐⭐<br><br>
-                        Very affordable and comprehensive! The YouTube videos and live classes complement each other perfectly. I especially loved the mock tests and doubt-clearing sessions. Best coaching for UGC-NET!
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">KG</div>
-                        <div>
-                            <h4>Kavya G. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
-                            <p>UGC-NET Aspirant</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card" style="padding:32px;">
-                    <div class="testimonial-text">
-                        ⭐⭐⭐⭐⭐<br><br>
-                        I joined the KSET batch just 45 days before the exam and still managed to clear it, thanks to the focused guidance and daily revision sessions. The mentors knew exactly where to focus their efforts!
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">RM</div>
-                        <div>
-                            <h4>Ravi M. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
-                            <p>KSET Qualified, 2024</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card" style="padding:32px;">
-                    <div class="testimonial-text">
-                        ⭐⭐⭐⭐⭐<br><br>
-                        Pariksha Parikrama is a gem for Karnataka aspirants. The subject-specific focus, quality study material, and continuous follow-up from mentors make it stand out from other coaching institutes.
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">DL</div>
-                        <div>
-                            <h4>Deepa L. <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h4>
-                            <p>KARTET & KSET Qualified</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Social Follow Banner -->
-            <div style="text-align:center;margin-top:50px;padding:36px;background:linear-gradient(135deg,var(--navy-blue),var(--deep-maroon));border-radius:20px;">
-                <p style="color:rgba(255,255,255,0.8);font-size:1rem;margin-bottom:16px;">Follow our success stories on social media</p>
-                <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
-                    <a href="https://youtube.com/@parikshaparikrama?si=8oB_BQBlmDnVdDeB" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#FF0000;color:white;padding:12px 24px;border-radius:50px;text-decoration:none;font-weight:700;transition:all 0.3s;">
-                        <i class="fab fa-youtube" style="font-size:1.3rem;"></i> YouTube
-                    </a>
-                    <a href="https://www.instagram.com/parikshaparikrama?utm_source=qr&igsh=MXJpd3F6d2R5d2NocA==" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:white;padding:12px 24px;border-radius:50px;text-decoration:none;font-weight:700;transition:all 0.3s;">
-                        <i class="fab fa-instagram" style="font-size:1.3rem;"></i> Instagram
-                    </a>
                 </div>
             </div>
         </div>
